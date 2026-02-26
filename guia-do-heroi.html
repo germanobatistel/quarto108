@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia do Herói - Quarto 108</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/space-time" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-dx1bW7AiT6s+uD8ZLxL9ZxLBwGgW4o+DnNsxGXW8xZk1vZ1tcHTul3e8DqRL3OjaxAg/P070nwv0YV7Wzh3kA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --primary-color: #ffd166;
+            --accent-color: #ff6b6b;
+            --deep-blue: #060b23;
+            --purple: #5f27cd;
+            --soft-white: #f4f7ff;
+            --card-bg: rgba(10, 13, 35, 0.7);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --font-display: 'Space Time', 'Bangers', cursive;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--soft-white);
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(95, 39, 205, 0.6), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 107, 0.45), transparent 40%),
+                linear-gradient(180deg, #090e2e 0%, #04061a 40%, #02030c 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scene {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .decorations > * {
+            position: absolute;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateY(-12px) rotate(2deg) scale(1.05);
+            }
+        }
+
+        .mike {
+            width: 120px;
+            height: 120px;
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4));
+        }
+
+        .mike-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #a8ff98 0%, #6dd66d 65%, #43a047 100%);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .mike-horn {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 22px;
+            background: linear-gradient(135deg, #f5f5f5, #dcdcdc);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .mike-eye {
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .mike-pupil {
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle, #0b2545 20%, #0c1d3a 100%);
+            border-radius: 50%;
+        }
+
+        .mike-mouth {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 20px;
+            border-radius: 50% / 70% 70% 30% 30%;
+            background: radial-gradient(circle at 50% 20%, #ff6b6b 0%, #9b1c31 100%);
+        }
+
+        .mike-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .mike-2 { bottom: 15%; right: 8%; animation-delay: -3s; }
+
+        .spaceship {
+            width: 110px;
+            height: 140px;
+        }
+
+        .spaceship-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(180, 202, 255, 0.85));
+            border-radius: 60px 60px 20px 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(19, 31, 80, 0.35);
+        }
+
+        .spaceship-cockpit {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 45px;
+            background: radial-gradient(circle at 20% 20%, rgba(110, 217, 255, 0.8), rgba(8, 32, 65, 0.95));
+            border-radius: 45% 45% 50% 50%;
+        }
+
+        .spaceship-wing {
+            position: absolute;
+            bottom: 35px;
+            width: 60px;
+            height: 18px;
+            background: linear-gradient(90deg, rgba(250, 250, 250, 0.85), rgba(160, 185, 255, 0.85));
+            border-radius: 14px;
+        }
+
+        .spaceship-wing-left { left: -22px; transform: rotate(-12deg); }
+        .spaceship-wing-right { right: -22px; transform: rotate(12deg); }
+
+        .spaceship-engine {
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 209, 102, 1) 0%, rgba(255, 107, 107, 0.8) 75%, rgba(255, 107, 107, 0) 100%);
+            filter: blur(1px);
+            animation: thruster 1.3s ease-in-out infinite;
+        }
+
+        @keyframes thruster {
+            0%, 100% { transform: translateX(-50%) scale(0.9); opacity: 0.75; }
+            50% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+        }
+
+        .spaceship-1 { top: 25%; right: 10%; animation-delay: -2s; }
+
+        .planet {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            filter: blur(0.3px);
+        }
+
+        .planet-1 {
+            bottom: 10%;
+            left: -80px;
+            background: radial-gradient(circle at 40% 40%, #a0c4ff, #5e60ce 65%, #3a0ca3 100%);
+            animation-duration: 16s;
+        }
+
+        .asteroid {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle at 30% 30%, #f1c27d, #cc8a4a 70%, #8d5524 100%);
+            border-radius: 45% 55% 47% 53% / 52% 48% 52% 48%;
+            box-shadow: inset -12px -10px 18px rgba(0, 0, 0, 0.25);
+            animation-duration: 14s;
+        }
+
+        .asteroid-1 { top: 15%; right: 15%; }
+
+        .star-icon {
+            font-family: 'Space Time', 'Comic Neue', sans-serif;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: clamp(18px, 2vw, 28px);
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.15); }
+        }
+
+        .star-1 { top: 8%; left: 20%; }
+        .star-2 { top: 25%; right: 25%; animation-delay: -1s; }
+        .star-3 { bottom: 30%; left: 30%; animation-delay: -2s; }
+        .star-4 { bottom: 10%; right: 40%; animation-delay: -3s; }
+
+        .site-header {
+            text-align: center;
+            padding: clamp(2rem, 5vw, 3rem) 1.5rem 2.5rem; 
+        }
+
+        .brand-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-subtitle {
+            display: inline-block;
+            font-size: 1.1rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: center;
+            padding: 0 1.5rem 2rem;
+            flex: 1;
+        }
+
+        .hero-guide-section {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .layout-container {
+            width: 100%;
+        }
+
+        .cards-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            margin-bottom: 3rem;
+        }
+
+        .guide-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .guide-card.large-card {
+            grid-column: 1 / -1;
+        }
+
+        .card-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .card-header p {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+        }
+
+        .card-content ul {
+            list-style: disc;
+            margin-left: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .card-content ul li {
+            line-height: 1.5;
+        }
+
+        .cep-search {
+            background: rgba(15, 18, 40, 0.8);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            top: 50%;
+            left: 1rem;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(8, 11, 30, 0.8);
+            color: var(--soft-white);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.25);
+        }
+
+        .form-group small {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .cta-button,
+        .secondary-button,
+        .back-button {
+            border: none;
+            border-radius: 12px;
+            padding: 0.875rem 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: var(--font-body);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #1a103d;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.5);
+        }
+
+        .secondary-button {
+            background: rgba(8, 11, 30, 0.9);
+            color: var(--primary-color);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+        }
+
+        .secondary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 209, 102, 0.2);
+        }
+
+        .back-button-container {
+            text-align: center;
+            margin-top: 1rem; /* Adicionei um espaçamento extra acima do botão */
+        }
+
+        .back-button {
+            background: rgba(15, 18, 40, 0.8);
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(255, 209, 102, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-results {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .search-results h3 {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+        }
+
+        .hemocentro-card {
+            background: rgba(15, 18, 40, 0.8);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hemocentro-card-header h4 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .hemocentro-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.5;
+        }
+
+        .distance-info {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .dica-heroica {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .hemocentros-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .hemocentros-lista li {
+            background: rgba(15, 18, 40, 0.8);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .hemocentro-endereco {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        .hemocentro-contato {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            background: rgba(2, 3, 12, 0.8);
+        }
+
+        .site-footer p + p {
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .guide-card {
+                padding: 1.5rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .decorations {
+                display: none;
+            }
+            
+            .site-header {
+                padding-top: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 0 1rem 1.5rem;
+            }
+            
+            .guide-card {
+                padding: 1.25rem;
+            }
+            
+            .card-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div class="decorations">
+            <div class="mike mike-1">
+                <div class="mike-body">
+                    <div class="mike-horn"></div>
+                    <div class="mike-eye"><div class="mike-pupil"></div></div>
+                    <div class="mike-mouth"></div>
+                </div>
+            </div>
+            <div class="mike mike-2">
+                <div class="mike-body">
+                    <div class="mike-horn"></div>
+                    <div class="mike-eye"><div class="mike-pupil"></div></div>
+                    <div class="mike-mouth"></div>
+                </div>
+            </div>
+
+            <div class="spaceship spaceship-1">
+                <div class="spaceship-body">
+                    <div class="spaceship-cockpit"></div>
+                    <div class="spaceship-wing spaceship-wing-left"></div>
+                    <div class="spaceship-wing spaceship-wing-right"></div>
+                    <div class="spaceship-engine"></div>
+                </div>
+            </div>
+
+            <div class="planet planet-1"></div>
+            <div class="asteroid asteroid-1"></div>
+
+            <div class="star-icon star-1">★</div>
+            <div class="star-icon star-2">★</div>
+            <div class="star-icon star-3">★</div>
+            <div class="star-icon star-4">★</div>
+        </div>
+    </div>
+
+    <header class="site-header" id="header">
+        <div class="brand">
+            <h1 class="brand-title">⭐ GUIA DO HEROI ⭐</h1>
+        </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+        <section class="hero-guide-section">
+            <div class="layout-container">
+                <div class="cards-grid">
+                    <!-- Cartão 1: Doar Sangue -->
+                    <article class="guide-card" id="doar-sangue">
+                        <header class="card-header">
+                            <h2>DOAR SANGUE</h2>
+        
+                        </header>
+                        <div class="card-content">
+                            <h3>Requisitos principais</h3>
+                            <ul>
+                                <li>Idade entre 16 e 69 anos (menores com autorização)</li>
+                                <li>Peso acima de 50kg e boas condições de saúde</li>
+                                <li>Jejum não é necessário, mas evite alimentos gordurosos</li>
+                                <li>Tenha dormido pelo menos 6 horas na última noite</li>
+                                <li>Leve documento oficial com foto</li>
+                            </ul>
+
+                            <h3>Cuidados pré e pós-doação</h3>
+                            <ul>
+                                <li>Não consuma bebidas alcoólicas 12h antes</li>
+                                <li>Evite fumar 2h antes e depois da doação</li>
+                                <li>Hidrate-se bem e faça uma refeição leve após doar</li>
+                                <li>Permaneça em repouso se sentir tontura e evite exercícios intensos no dia</li>
+                            </ul>
+
+                            <h3>Leve com você</h3>
+                            <p>É necessário apresentar um documento original com foto, emitido por órgão oficial, que permita a identificação completa do usuário e com validade reconhecida. Além disso, deve-se levar também uma lista atualizada dos medicamentos de uso frequente, incluindo nome comercial ou genérico, dosagens e horários de administração, para facilitar a orientação.</p>
+                        </div>
+                    </article>
+
+                    <!-- Cartão 2: Doar Medula -->
+                    <article class="guide-card" id="doar-medula">
+                        <header class="card-header">
+                            <h2>DOAR MEDULA</h2>
+
+                        </header>
+                        <div class="card-content">
+                            <h3>O que é?</h3>
+                            <p>A medula óssea é o laboratório natural onde nascem as células do sangue. Ela é líquida e fica dentro de ossos como os da bacia.</p>
+
+                            <h3>Cadastro no REDOME</h3>
+                            <ul>
+                                <li>Solicite o cadastro ao doar sangue ou visite um hemocentro</li>
+                                <li>Preencha seus dados pessoais e de contato</li>
+                                <li>Uma amostra de sangue (10ml) é coletada para tipagem</li>
+                                <li>Mantenha seus dados atualizados para ser encontrado rapidamente</li>
+                            </ul>
+
+                            <h3>Quando chamado</h3>
+                            <ul>
+                                <li>Exames confirmatórios garantem a compatibilidade</li>
+                                <li>Procedimento por aférese, semelhante à doação de plaquetas</li>
+                                <li>Recuperação rápida: em poucos dias você retoma as atividades</li>
+                                <li>Um único gesto pode salvar várias aventuras futuras</li>
+                                <li>Acompanhamento médico assegura segurança em todas as etapas</li>
+                                <li>Você recebe orientações detalhadas sobre preparo e cuidados pós-doação</li>
+                                <li>Toda a coleta é realizada com equipe especializada e ambiente controlado.</li>
+
+
+                                
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Cartão 3: Sou Herói -->
+                    <article class="guide-card" id="sou-heroi">
+                        <header class="card-header">
+                            <h2>SOU HEROI</h2>
+
+                        </header>
+                        <div class="card-content">
+                            <h3>Manutenção de cadastro</h3>
+                            <p>Atualize endereço, telefone e e-mail no hemocentro e no REDOME para continuar sendo encontrado com rapidez.</p>
+
+                            <h3>Regularidade</h3>
+                            <ul>
+                                <li>Homens: intervalo mínimo de 60 dias</li>
+                                <li>Mulheres: intervalo mínimo de 90 dias</li>
+                                <li>Monitore sua agenda com aplicativos de lembrete</li>
+                                <li>Programe-se para campanhas especiais nas épocas de férias e feriados</li>
+                            </ul>
+
+                            <h3>Compartilhe a missão</h3>
+                            <ul>
+                                <li>Convide novos heróis e conte sua experiência nas redes sociais</li>
+                                <li>Participe de mutirões temáticos e eventos comunitários</li>
+                                <li>Doe itens extras como agasalhos ou brinquedos quando houver campanhas combinadas</li>
+                            </ul>
+
+                            <h3>Dica estratégica</h3>
+                            <p>É recomendável manter a carteirinha de doador em PDF, obtida no portal oficial do hemocentro, arquivada na carteira digital. A identificação do Redome deve ser acessada pelo aplicativo oficial. Lembre-se de manter uma versão física com você, pode ser necessário utilizar!</p>
+                        </div>
+                    </article>
+
+                    <!-- Cartão 4: Buscar Hemocentros -->
+                    <article class="guide-card large-card" id="buscar-hemocentros">
+                        <header class="card-header">
+                            <h2>QUERO ME TORNAR HEROI</h2>
+                        </header>
+                        <div class="card-content">
+                            <h3>Encontre o hemocentro mais próximo</h3>
+                            <p>Informe seu CEP para descobrir os locais de doação mais próximos e planeje sua rota antes de partir.</p>
+
+                            <form id="cep-search" class="cep-search" autocomplete="off">
+                                <div class="form-group">
+                                    <label for="cep">Digite seu CEP:</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                                        <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9" inputmode="numeric" aria-describedby="cep-dica">
+                                    </div>
+                                    <small id="cep-dica">Somente números. O formato será preenchido automaticamente.</small>
+                                </div>
+
+                                <div class="button-group">
+                                    <button type="button" id="buscar-hemocentros-btn" class="cta-button">
+                                        <i class="fa-solid fa-magnifying-glass-location" aria-hidden="true"></i>
+                                        BUSCAR HEMOCENTROS PRÓXIMOS
+                                    </button>
+                                    <button type="reset" class="secondary-button">
+                                        <i class="fa-solid fa-eraser" aria-hidden="true"></i>
+                                        LIMPAR
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="resultados-busca" class="search-results">
+                                <p>Os hemocentros mais próximos aparecerão aqui após a busca. Prepare seu passaporte cósmico!</p>
+                            </div>
+
+                            <h3>Hemocentros disponíveis em Curitiba</h3>
+                            <ul class="hemocentros-lista">
+                                <li>
+                                    <strong>HEMEPAR - Centro de Hematologia e Hemoterapia do Paraná</strong>
+                                    <span class="hemocentro-endereco">Travessa João Prosdócimo, 145 - Alto da XV</span>
+                                    <span class="hemocentro-contato">Telefone: (41) 3219-7000 | Atendimento: Seg-Sex 7h30 às 18h • Sáb 7h30 às 17h</span>
+                                </li>
+                                <li>
+                                    <strong>Hospital de Clínicas - BIOBANCO</strong>
+                                    <span class="hemocentro-endereco">Rua General Carneiro, 181 - Centro</span>
+                                    <span class="hemocentro-contato">Telefone: (41) 3360-1800 | Atendimento: Seg-Sex 7h30 às 18h</span>
+                                </li>
+                                <li>
+                                    <strong>Santa Casa de Misericórdia de Curitiba</strong>
+                                    <span class="hemocentro-endereco">Praça Rui Barbosa, 694 - Centro</span>
+                                    <span class="hemocentro-contato">Telefone: (41) 3320-2000 | Atendimento: Seg-Sex 7h30 às 18h</span>
+                                </li>
+                                <li>
+                                    <strong>Hospital Erasto Gaertner</strong>
+                                    <span class="hemocentro-endereco">Rua Dr. Ovande do Amaral, 201 - Jardim das Américas</span>
+                                    <span class="hemocentro-contato">Telefone: (41) 3361-8000 | Atendimento: Seg-Sex 7h30 às 18h</span>
+                                </li>
+                                <li>
+                                    <strong>Hospital Nossa Senhora das Graças</strong>
+                                    <span class="hemocentro-endereco">Rua Alcides Munhoz, 433 - Mercês</span>
+                                    <span class="hemocentro-contato">Telefone: (41) 3240-5000 | Atendimento: Seg-Sex 7h30 às 18h</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="back-button-container">
+                    <a href="quarto108.html" class="back-button">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        Voltar para a página inicial
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="site-footer">
+        <p>Quarto 108: Bernardo vs. Leucemia</p>
+        <p>Desenvolvido por Germano Batistel & Nicholas Fuxe
+        <p>GRAN CENTRO UNIVERSITÁRIO | Escola de TI | Uso comercial estritamente proibido</p>
+    </footer>
+
+    <script>
+        const hemocentros = [
+            {
+                nome: "HEMEPAR - Centro de Hematologia e Hemoterapia do Paraná",
+                endereco: "Travessa João Prosdócimo, 145 - Alto da XV",
+                telefone: "(41) 3219-7000",
+                horario: "Segunda a sexta: 7h30 às 18h | Sábado: 7h30 às 17h",
+                cep: "80045-140"
+            },
+            {
+                nome: "Hospital de Clínicas - BIOBANCO",
+                endereco: "Rua General Carneiro, 181 - Centro",
+                telefone: "(41) 3360-1800",
+                horario: "Segunda a sexta: 7h30 às 18h",
+                cep: "80060-900"
+            },
+            {
+                nome: "Santa Casa de Misericórdia de Curitiba",
+                endereco: "Praça Rui Barbosa, 694 - Centro",
+                telefone: "(41) 3320-2000",
+                horario: "Segunda a sexta: 7h30 às 18h",
+                cep: "80010-030"
+            },
+            {
+                nome: "Hospital Erasto Gaertner",
+                endereco: "Rua Dr. Ovande do Amaral, 201 - Jardim das Américas",
+                telefone: "(41) 3361-8000",
+                horario: "Segunda a sexta: 7h30 às 18h",
+                cep: "81530-060"
+            },
+            {
+                nome: "Hospital Nossa Senhora das Graças",
+                endereco: "Rua Alcides Munhoz, 433 - Mercês",
+                telefone: "(41) 3240-5000",
+                horario: "Segunda a sexta: 7h30 às 18h",
+                cep: "80810-120"
+            }
+        ];
+
+        function formatarCEP(cep) {
+            cep = cep.replace(/\D/g, '');
+            if (cep.length === 8) {
+                return cep.substring(0, 5) + '-' + cep.substring(5);
+            }
+            return cep;
+        }
+
+        function calcularDistanciaSimulada(cepUsuario, cepHemocentro) {
+            const numUsuario = parseInt(cepUsuario.replace('-', ''));
+            const numHemocentro = parseInt(cepHemocentro.replace('-', ''));
+            const diferenca = Math.abs(numUsuario - numHemocentro);
+
+            if (diferenca < 1000) return "Menos de 1 km";
+            if (diferenca < 5000) return "1-3 km";
+            if (diferenca < 10000) return "3-5 km";
+            if (diferenca < 20000) return "5-8 km";
+            return "Mais de 8 km";
+        }
+
+        const cepInput = document.getElementById('cep');
+        cepInput.addEventListener('input', (event) => {
+            let value = event.target.value.replace(/\D/g, '');
+            if (value.length > 5) {
+                value = value.substring(0, 5) + '-' + value.substring(5, 8);
+            }
+            event.target.value = value;
+        });
+
+        document.getElementById('cep-search').addEventListener('reset', () => {
+            document.getElementById('resultados-busca').innerHTML = '<p>Os hemocentros mais próximos aparecerão aqui após a busca. Prepare seu passaporte cósmico!</p>';
+        });
+
+        document.getElementById('buscar-hemocentros-btn').addEventListener('click', () => {
+            const cepDigitado = cepInput.value;
+            const resultadosDiv = document.getElementById('resultados-busca');
+
+            resultadosDiv.innerHTML = '';
+
+            if (!cepDigitado || cepDigitado.length < 9) {
+                resultadosDiv.innerHTML = '<p>Por favor, digite um CEP válido (8 dígitos).</p>';
+                return;
+            }
+
+            const hemocentrosOrdenados = [...hemocentros].sort((a, b) => {
+                const distA = parseInt(a.cep.replace('-', ''));
+                const distB = parseInt(b.cep.replace('-', ''));
+                const cepUsuario = parseInt(cepDigitado.replace('-', ''));
+                return Math.abs(distA - cepUsuario) - Math.abs(distB - cepUsuario);
+            });
+
+            let html = '<h3>Hemocentros mais próximos:</h3>';
+
+            hemocentrosOrdenados.slice(0, 3).forEach((hemocentro, index) => {
+                const distancia = calcularDistanciaSimulada(cepDigitado, hemocentro.cep);
+                const emoji = index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉';
+
+                html += `
+                <div class="hemocentro-card">
+                    <div class="hemocentro-card-header">
+                        <h4>${emoji} ${hemocentro.nome}</h4>
+                    </div>
+                    <p><strong>Endereço:</strong> ${hemocentro.endereco}</p>
+                    <p><strong>Telefone:</strong> ${hemocentro.telefone}</p>
+                    <p><strong>Horário:</strong> ${hemocentro.horario}</p>
+                    <p class="distance-info">📍 Distância aproximada: ${distancia}</p>
+                    <p class="dica-heroica">Dica heroica: agende com antecedência e confirme a disponibilidade de vagas.</p>
+                </div>
+                `;
+            });
+
+            resultadosDiv.innerHTML = html;
+        });
+    </script>
+</body>
+</html>

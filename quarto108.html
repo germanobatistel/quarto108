@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quarto 108 - Uma história contada por Bernardo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/space-time" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-dx1bW7AiT6s+uD8ZLxL9ZxLBwGgW4o+DnNsxGXW8xZk1vZ1tcHTul3e8DqRL3OjaxAg/P070nwv0YV7Wzh3kA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --primary-color: #ffd166;
+            --accent-color: #ff6b6b;
+            --deep-blue: #060b23;
+            --purple: #5f27cd;
+            --soft-white: #f4f7ff;
+            --font-display: 'Space Time', 'Bangers', cursive;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: var(--font-body);
+            color: var(--soft-white);
+            background: radial-gradient(circle at top, rgba(95, 39, 205, 0.6), transparent 55%),
+                radial-gradient(circle at bottom right, rgba(255, 107, 107, 0.45), transparent 60%),
+                linear-gradient(180deg, #090e2e 0%, #04061a 55%, #02030c 100%);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .scene {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .decorations > * {
+            position: absolute;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateY(-12px) rotate(2deg) scale(1.05);
+            }
+        }
+
+        .mike {
+            width: 120px;
+            height: 120px;
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4));
+        }
+
+        .mike-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #a8ff98 0%, #6dd66d 65%, #43a047 100%);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .mike-horn {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 22px;
+            background: linear-gradient(135deg, #f5f5f5, #dcdcdc);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .mike-eye {
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .mike-pupil {
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle, #0b2545 20%, #0c1d3a 100%);
+            border-radius: 50%;
+        }
+
+        .mike-mouth {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 20px;
+            border-radius: 50% / 70% 70% 30% 30%;
+            background: radial-gradient(circle at 50% 20%, #ff6b6b 0%, #9b1c31 100%);
+        }
+
+        .mike-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .mike-2 { top: 20%; right: 8%; animation-delay: -2s; }
+        .mike-3 { bottom: 18%; left: 12%; animation-delay: -4s; }
+        .mike-4 { bottom: 10%; right: 15%; animation-delay: -1s; }
+
+        .spaceship {
+            width: 110px;
+            height: 140px;
+        }
+
+        .spaceship-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(180, 202, 255, 0.85));
+            border-radius: 60px 60px 20px 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(19, 31, 80, 0.35);
+        }
+
+        .spaceship-cockpit {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 45px;
+            background: radial-gradient(circle at 20% 20%, rgba(110, 217, 255, 0.8), rgba(8, 32, 65, 0.95));
+            border-radius: 45% 45% 50% 50%;
+        }
+
+        .spaceship-wing {
+            position: absolute;
+            bottom: 35px;
+            width: 60px;
+            height: 18px;
+            background: linear-gradient(90deg, rgba(250, 250, 250, 0.85), rgba(160, 185, 255, 0.85));
+            border-radius: 14px;
+        }
+
+        .spaceship-wing-left { left: -22px; transform: rotate(-12deg); }
+        .spaceship-wing-right { right: -22px; transform: rotate(12deg); }
+
+        .spaceship-engine {
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 209, 102, 1) 0%, rgba(255, 107, 107, 0.8) 75%, rgba(255, 107, 107, 0) 100%);
+            filter: blur(1px);
+            animation: thruster 1.3s ease-in-out infinite;
+        }
+
+        @keyframes thruster {
+            0%, 100% { transform: translateX(-50%) scale(0.9); opacity: 0.75; }
+            50% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+        }
+
+        .spaceship-2 { bottom: 25%; left: 35%; animation-delay: -6s; }
+        .spaceship-3 { top: 35%; left: 8%; animation-delay: -1s; }
+
+        .satellite {
+            width: 160px;
+            height: 160px;
+        }
+
+        .satellite-body {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(90, 120, 255, 0.9));
+            margin: 0 auto;
+            border-radius: 18px;
+            box-shadow: 0 10px 20px rgba(8, 15, 40, 0.35);
+        }
+
+        .satellite-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 22px;
+            background: linear-gradient(90deg, rgba(33, 147, 176, 0.85), rgba(109, 213, 237, 0.85));
+            border-radius: 12px;
+        }
+
+        .satellite-1 { top: 12%; left: 55%; animation-delay: -5s; }
+
+        .planet {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            filter: blur(0.3px);
+        }
+
+        .planet-2 {
+            top: 10%;
+            left: -80px;
+            background: radial-gradient(circle at 40% 40%, #a0c4ff, #5e60ce 65%, #3a0ca3 100%);
+            animation-duration: 16s;
+        }
+
+        .asteroid {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle at 30% 30%, #f1c27d, #cc8a4a 70%, #8d5524 100%);
+            border-radius: 45% 55% 47% 53% / 52% 48% 52% 48%;
+            box-shadow: inset -12px -10px 18px rgba(0, 0, 0, 0.25);
+            animation-duration: 14s;
+        }
+
+        .asteroid-1 { top: 30%; right: 10%; }
+        .asteroid-2 { bottom: 18%; right: 25%; }
+        .asteroid-3 { bottom: 10%; left: 5%; }
+
+        .star-icon {
+            font-family: 'Space Time', 'Comic Neue', sans-serif;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: clamp(18px, 2vw, 28px);
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.15); }
+        }
+
+        .star-1 { top: 8%; left: 45%; }
+        .star-2 { top: 26%; right: 18%; animation-delay: -0.6s; }
+        .star-3 { top: 45%; left: 20%; animation-delay: -1.1s; }
+        .star-4 { bottom: 20%; left: 40%; animation-delay: -2s; }
+        .star-5 { bottom: 5%; right: 10%; animation-delay: -2.8s; }
+        .star-6 { top: 60%; right: 40%; animation-delay: -3.6s; }
+        .star-7 { top: 18%; left: 70%; animation-delay: -4.2s; }
+        .star-8 { bottom: 40%; right: 55%; animation-delay: -5s; }
+
+        .site-header {
+            text-align: center;
+            padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem 1rem;
+        }
+
+        .brand-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-subtitle {
+            display: inline-block;
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: center;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .video-section {
+            display: grid;
+            gap: 2rem;
+            max-width: 980px;
+            width: 100%;
+            align-items: start;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            padding-top: 52%;
+            border-radius: 22px;
+            overflow: hidden;
+            background: rgba(3, 5, 15, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px);
+        }
+
+        .video-frame video,
+        .video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-size: clamp(1rem, 2vw, 1.35rem);
+            color: rgba(244, 247, 255, 0.8);
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(76, 29, 149, 0.6));
+        }
+
+        .cta-wrapper {
+            background: rgba(10, 13, 35, 0.7);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .cta-wrapper h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.9rem 2.4rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #1a103d;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            min-width: 0;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px rgba(255, 107, 107, 0.55);
+        }
+
+        .cta-button:focus {
+            outline: 3px solid rgba(255, 209, 102, 0.6);
+            outline-offset: 4px;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 1.5rem 1.5rem 2rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+        }
+
+        .site-footer p + p {
+            margin-top: 0.4rem;
+        }
+
+        @media (min-width: 900px) {
+            .video-section {
+                grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .decorations { display: none; }
+            .site-header { padding-top: 3rem; }
+            .cta-wrapper { padding: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div class="decorations">
+            <div class="mike mike-1">
+                <div class="mike-body">
+                    <div class="mike-horn"></div>
+                    <div class="mike-eye"><div class="mike-pupil"></div></div>
+                    <div class="mike-mouth"></div>
+                </div>
+            </div>
+            <div class="mike mike-2">
+                <div class="mike-body">
+                    <div class="mike-horn"></div>
+                    <div class="mike-eye"><div class="mike-pupil"></div></div>
+                    <div class="mike-mouth"></div>
+                </div>
+            </div>
+            <div class="mike mike-3">
+                <div class="mike-body">
+                    <div class="mike-horn"></div>
+                    <div class="mike-eye"><div class="mike-pupil"></div></div>
+                    <div class="mike-mouth"></div>
+                </div>
+            </div>
+            <div class="mike mike-4">
+                <div class="mike-body">
+                    <div class="mike-horn"></div>
+                    <div class="mike-eye"><div class="mike-pupil"></div></div>
+                    <div class="mike-mouth"></div>
+                </div>
+            </div>
+
+            <div class="spaceship spaceship-2">
+                <div class="spaceship-body">
+                    <div class="spaceship-cockpit"></div>
+                    <div class="spaceship-wing spaceship-wing-left"></div>
+                    <div class="spaceship-wing spaceship-wing-right"></div>
+                    <div class="spaceship-engine"></div>
+                </div>
+            </div>
+            <div class="spaceship spaceship-3">
+                <div class="spaceship-body">
+                    <div class="spaceship-cockpit"></div>
+                    <div class="spaceship-wing spaceship-wing-left"></div>
+                    <div class="spaceship-wing spaceship-wing-right"></div>
+                    <div class="spaceship-engine"></div>
+                </div>
+            </div>
+
+            <div class="satellite satellite-1">
+                <div class="satellite-body">
+                    <div class="satellite-panel"></div>
+                </div>
+            </div>
+
+            <div class="planet planet-2"></div>
+            <div class="asteroid asteroid-1"></div>
+            <div class="asteroid asteroid-2"></div>
+            <div class="asteroid asteroid-3"></div>
+
+            <div class="star-icon star-1">★</div>
+            <div class="star-icon star-2">★</div>
+            <div class="star-icon star-3">★</div>
+            <div class="star-icon star-4">★</div>
+            <div class="star-icon star-5">★</div>
+            <div class="star-icon star-6">★</div>
+            <div class="star-icon star-7">★</div>
+            <div class="star-icon star-8">★</div>
+        </div>
+    </div>
+
+    <header class="site-header" id="header">
+        <div class="brand">
+            <span class="brand-subtitle">Uma história contada por Bernardo</span>
+            <h1 class="brand-title">⭐ Quarto 108 ⭐</h1>
+        </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+        <section class="video-section">
+            <div class="video-frame">
+                <div class="video-placeholder" aria-label="Espaço reservado para o vídeo da campanha">
+                    Área reservada para o vídeo oficial da campanha
+                </div>
+            </div>
+            <div class="cta-wrapper">
+                <h2>Sua vez</h2>
+                <a href="guia-do-heroi.html" class="cta-button">DERROTAR MONSTRO</a>
+            </div>
+        </section>
+    </main>
+
+ <footer id="footer" class="site-footer">
+        <p>Quarto 108: Bernardo vs. Leucemia</p>
+        <p>Desenvolvido por Germano Batistel & Nicholas Fuxe
+        <p>GRAN CENTRO UNIVERSITÁRIO | Escola de TI | Uso comercial estritamente proibido</p>
+    </footer>
+</body>
+</html>
+
+ 
